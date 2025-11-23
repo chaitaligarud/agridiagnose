@@ -43,7 +43,7 @@ nav a.active {
 
 /* HERO */
 .hero {
-  background: url("{% static 'image/about-bg.jpg' %}") center/cover no-repeat;
+  background: url("{% static 'images/about-bg.jpg' %}") center/cover no-repeat;
   height: 70vh;
   display: flex;
   justify-content: center;

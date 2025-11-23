@@ -6,8 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | AgriDiagnose</title>
   <link rel="stylesheet" href="{% static 'css/about.css' %}">
-  <script defer src="{% static 'javascript/about.js' %}"></script>
+  <script defer src="{% static 'js/about.js' %}"></script>
+  <style>
+    .hero {
+  background: url("{% static 'images/about-bg1.jpg' %}") center/cover no-repeat;
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background-attachment: fixed;
+  position: relative;
+}
+  </style>
 </head>
+
 <body>
 
   <!-- Header -->
@@ -46,12 +60,12 @@
     <div class="team-grid">
       <div class="member fade-in">
         <img src="{% static 'images/team1.jpg' %}" alt="Team Member 1">
-        <h4>Sai Kumar</h4>
+        <h4>Garud Chaitali</h4>
         <p>Project Lead & Backend Developer</p>
       </div>
       <div class="member fade-in">
         <img src="{% static 'images/team2.jpg' %}" alt="Team Member 2">
-        <h4>Ananya Sharma</h4>
+        <h4>Borude Prasanna</h4>
         <p>Frontend & UI Designer</p>
       </div>
       <div class="member fade-in">
