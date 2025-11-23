@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agridiagnose - Upload Crop Image</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/upload.css' %}">
+    <style>
+       
+         /* Navigation Bar */
+        header{
+            position: fixed;     /* stays at top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 40px;
+            background:white;
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color:#221f1f;
+            z-index: 1000;
+            margin-bottom:500px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: #090808;
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 16px;
+            margin: right 20px;
+            margin-bottom:200px;
+        }
+
+        nav a:hover {
+            color: #b3ffb3;
+        }
+
+    </style>
+
+    <!-- JS -->
+    <script defer src="{% static 'core/js/upload.js' %}"></script>
+</head>
+<body>
+
+<!-- ---------------- NAVIGATION BAR (Django Header Added) ---------------- -->
+<header>
+    <h1>🌿 AgriDiagnose</h1>
+    <nav>
+        <a href="{% url 'index' %}"
+           class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+            Home
+        </a>
+
+        <a href="{% url 'features' %}"
+           class="{% if request.resolver_match.url_name == 'features' %}active{% endif %}">
+            Features
+        </a>
+
+        <a href="{% url 'about' %}"
+           class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+            About
+        </a>
+
+        <a href="{% url 'contact' %}"
+           class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+            Contact
+        </a>
+
+        <a href="{% url 'upload' %}"
+           class="{% if request.resolver_match.url_name == 'upload' %}active{% endif %}">
+            Diagnose
+        </a>
+    </nav>
+</header>
+
+<!-- ---------------- PAGE CONTENT ---------------- -->
+<div class="container">
+    <h2>Upload Crop Image for Disease Diagnosis</h2>
+
+    <p class="subtext">Upload a clear crop image. Our system will analyze it and give you the diagnosis & solution.</p>
+
+    <!-- Instructions Section -->
+    <div class="instructions">
+        <h3>How to Upload Image?</h3>
+        <ul>
+            <li>Ensure the leaf or crop part is clearly visible.</li>
+            <li>Use good lighting for better detection.</li>
+            <li>Image should be JPG, PNG, or JPEG format.</li>
+        </ul>
+
+    </div>
+
+    <!-- Upload Card -->
+    <form method="POST" enctype="multipart/form-data" class="upload-box">
+        {% csrf_token %}
+
+        <label for="cropImage" class="upload-label">Choose Crop Image</label>
+        <input type="file" id="cropImage" name="cropImage" accept="image/*" onchange="previewImage(event)">
+
+        <div class="image-preview" id="imagePreview">
+            <img id="previewImg" src="#" alt="">
+        </div>
+
+        <button type="submit" class="btn">Analyze Image</button>
+    </form>
+
+    <!-- RESULT SECTION -->
+    {% if image_url %}
+    <div class="result-section">
+        <h3>Analysis Result</h3>
+        <img src="{{ image_url }}" class="result-img">
+        <pre class="result-text">{{ result }}</pre>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

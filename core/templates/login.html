@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login | AgriDiagnose</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+    <script src="/static/js/login.js"></script>
+
+    <style>
+        /* Background */
+        body {
+            background: url('/static/images/background-login.jpg') no-repeat center center/cover;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;     /* stays at top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 40px;
+            background:white;
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color:#221f1f;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: #090808;
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #b3ffb3;
+        }
+
+        /* Center Form */
+        .container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px; /* space so form doesn't overlap header */
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            width: 330px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .box h2 {
+            margin-bottom: 20px;
+        }
+
+        .box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .box button {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .box button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 AgriDiagnose</h1>
+    <nav>
+      <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'features' %}">Features</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="box">
+        <h2>Login</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account? <a href="/signup">Create Account</a></p>
+    </div>
+</div>
+
+</body>
+</html>

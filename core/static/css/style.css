@@ -1,0 +1,32 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f9f6;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: #388e3c;
+  color: white;
+  padding: 20px;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 100px 20px;
+  background: linear-gradient(#a5d6a7, #81c784);
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #2e7d32;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}

@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | AgriDiagnose</title>
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+  <script defer src="{% static 'javascript/about.js' %}"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>🌿 AgriDiagnose</h1>
+    <nav>
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'features' %}">Features</a>
+      <a href="{% url 'upload' %}">Upload</a>
+      <a href="{% url 'about' %}" class="active">About</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>About <span>AgriDiagnose</span></h2>
+      <p>Revolutionizing agriculture with smart technology for crop disease analysis, early detection, and sustainable farming.</p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission">
+    <h3>🌱 Our Mission</h3>
+    <p>
+      AgriDiagnose aims to empower farmers and agricultural professionals by providing AI-based crop disease diagnosis tools. 
+      With intelligent data analysis and predictive modeling, we help identify potential crop threats early, 
+      reducing losses and promoting efficient and eco-friendly farming practices.
+    </p>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <h3>👩‍🌾 Meet Our Team</h3>
+    <div class="team-grid">
+      <div class="member fade-in">
+        <img src="{% static 'images/team1.jpg' %}" alt="Team Member 1">
+        <h4>Sai Kumar</h4>
+        <p>Project Lead & Backend Developer</p>
+      </div>
+      <div class="member fade-in">
+        <img src="{% static 'images/team2.jpg' %}" alt="Team Member 2">
+        <h4>Ananya Sharma</h4>
+        <p>Frontend & UI Designer</p>
+      </div>
+      <div class="member fade-in">
+        <img src="{% static 'images/team3.jpg' %}" alt="Team Member 3">
+        <h4>Ravi Patel</h4>
+        <p>AI & Machine Learning Engineer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Overview -->
+  <section class="overview">
+    <h3>🌾 Project Overview</h3>
+    <div class="overview-content">
+      <img src="{% static 'images/project-overview.png' %}" alt="Project Overview">
+      <p>
+        AgriDiagnose uses artificial intelligence to detect plant diseases from leaf images. 
+        By analyzing uploaded images, our system provides quick insights and treatment solutions. 
+        Farmers can easily upload pictures of affected crops and receive guidance instantly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AgriDiagnose | Empowering Smart Agriculture 🌿</p>
+  </footer>
+
+</body>
+</html>
